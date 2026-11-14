@@ -1,6 +1,6 @@
 # Documentation
-- data format (24-byte radio packet and JSON message)
+- data format (32-byte radio packet and JSON message)
 - wiring diagram and component list
 - power budget
-- security (Mateusz)
+- [radio security](./security.md)
 - project charter
