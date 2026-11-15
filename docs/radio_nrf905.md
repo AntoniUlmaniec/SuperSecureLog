@@ -33,7 +33,8 @@ The receiver sketch has `UKLAD_ODBIORNIKA` (0 = wiring above, 1 = nopnop2002 exa
 TX_EN 15, TRX_CE 17, PWR_UP 16, no DR).
 
 No extra resistors or capacitors are needed when powered from USB.
-Node sensor pins for reference: SDA 21, SCL 22, INT1 33 (accelerometer), mic VCC 25, AOUT 34, DOUT 32.
+Node sensor pins for reference: SDA 21, SCL 22, INT1 33 (accelerometer), mic VCC 25, AOUT 34, DOUT 32,
+battery 35 (100 kΩ / 100 kΩ divider from the cell + to GND, midpoint to GPIO35; without it set `SSL_BAT_PIN -1`).
 Keep 0, 2, 12, 15 (boot pins) and the flash pins (CLK, SD0–SD3, CMD) free.
 
 ## Compatibility with the nopnop2002 / Zak Kemble nRF905 driver

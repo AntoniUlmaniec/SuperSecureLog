@@ -40,7 +40,7 @@ Keys always come in this order and are always present.
 | `seq` | int | 1–65535 | frame number since that power-on |
 | `regula` | int | 0–7 | rule that fired, 0 = not applicable (`zyje`, `test`) |
 | `opis` | string | see rules table | human-readable rule description, `""` for rule 0 |
-| `bat_mv` | int | mV | battery voltage, **0 = not measured** (currently always 0: powered from USB) |
+| `bat_mv` | int | mV | battery voltage, **0 = not measured** (measured through a 100 kΩ / 100 kΩ divider on GPIO35; 0 when the sensor has no divider) |
 | `kat` | number | degrees, 1 decimal | orientation change of the log compared to rest |
 | `drgania_ms` | int | ms, 0–5000 in practice | total vibration time in the 5 s analysis window |
 | `silnik_pct` | int | % 0–100 | share of sound frames classified as an engine |
@@ -109,6 +109,6 @@ Diagnostic lines look like `# odbiornik zyje, radio ok, ramek: 12, zle MAC: 0, A
 - **Missing sensor:** no `zyje` from a sensor for more than 6 h (plus margin) means it is dead, out of range or destroyed – worth an alarm on the dashboard.
 - **Repeated alarm:** an alarm with the `ponowienie` flag and a new `seq` is the same alarm sent again on a later wake-up (the first attempt got no ACK); the measured values are those of the original event.
 - `test` events and frames with the `test` flag are not real data.
-- `bat_mv` is 0 until the sensor runs from a battery with a voltage divider.
+- `bat_mv` is 0 on a sensor without the battery divider (`SSL_BAT_PIN -1`). Below 3400 mV the frame also carries the `niska_bateria` flag.
 - No encryption: the frame is signed (HMAC), not hidden. Anyone with a 433 MHz receiver can read the values but cannot forge them without the key.
 - To log the receiver to CSV without the server: `python firmware/receiver/tools/ssl_ramka.py loguj --port COM6` (needs `pyserial`).

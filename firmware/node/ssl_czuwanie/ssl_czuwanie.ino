@@ -37,6 +37,9 @@
 #include "driver/rtc_io.h"
 #include "dsp.h"
 #include "algorytm.h"
+// Pomiar baterii: dzielnik 100 kΩ / 100 kΩ z OUT+ ładowarki na GPIO35 (bez kondensatora).
+// Bez dzielnika ustaw -1 (bat_mv = 0, flaga brak_pomiaru_baterii).
+#define SSL_BAT_PIN 35
 #include "ssl_radio.h"
 
 // ======================================================= KONFIGURACJA
