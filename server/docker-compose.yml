@@ -1,0 +1,31 @@
+# SuperSecureLog – lokalna baza PostgreSQL + TimescaleDB
+# Start:  ./uruchom_baze.sh   (Linux/macOS)   albo   .\uruchom_baze.ps1   (Windows)
+# Hasła bierze z pliku .env (wzór: .env.example).
+
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: ssl_timescaledb
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ssl}
+      POSTGRES_USER: ${DB_USER:-ssl}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?ustaw DB_PASSWORD w pliku .env}
+      TZ: Europe/Warsaw
+      TIMESCALEDB_TELEMETRY: "off"
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - ssl_pgdata:/var/lib/postgresql/data
+      # skrypty z db/init wykonują się tylko przy PIERWSZYM starcie (pusty wolumen)
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # przez TCP (-h 127.0.0.1): tymczasowy serwer podczas inicjalizacji słucha tylko na gnieździe,
+      # więc "healthy" oznacza, że skrypty z db/init już się wykonały
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U ${DB_USER:-ssl} -d ${DB_NAME:-ssl}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  ssl_pgdata:
