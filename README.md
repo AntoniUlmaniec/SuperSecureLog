@@ -14,6 +14,7 @@ Student team project, Internet of Things 2026/27, AGH University of Krakow.
 | `firmware/node/` | ESP32 in the log: sensors, deep sleep, sending the radio packet | Igor, Filip, Łukasz |
 | `firmware/receiver/` | ESP32 next to the laptop: receiving the packet, converting it to JSON | Filip |
 | `algorithm/` | Python prototype of the filtering algorithm and its tests | Łukasz |
+| [`enclosure/`](./enclosure/) | Service capsule design and 3D models for the sensor in the log | Mateusz |
 | `server/` | script receiving the data, local database, forwarding to ThingsBoard | Sebastian |
 | `dashboard/` | ThingsBoard dashboard export and description | Maciej |
 | `docs/` | data format, wiring diagram, power budget, security | Antoni, Mateusz |
