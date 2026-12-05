@@ -29,7 +29,7 @@ dzielnik 100k/100k: górny rezystor jeszcze na szynie 3V3 (do przeniesienia), ś
 ## Do zrobienia (tydzień od 07.12.2026)
 1. **Stabilizator LDO 3,3 V** między ogniwem a szyną (np. AP2112K-3.3 do 600 mA albo HT7333 250 mA, kondensatory wg noty, najlepiej gotowa płytka). Plus ogniwa → LDO → szyna 3V3; ESP przez pin 3V3. Wykorzysta prawie całe ogniwo.
 2. **Pomiar baterii:** przenieść górny rezystor dzielnika z szyny 3V3 na plus ogniwa (przed stabilizatorem). Teraz `bat_mv` pokazuje napięcie szyny, nie ogniwa. Potem porównać `bat_mv` z multimetrem; przy różnicy > 50 mV poprawić `SSL_BAT_DIV`.
-3. Próg niskiej baterii ustalić po zmianie zasilania. W repo jest 3400 mV (`SSL_LOW_BATT_MV` w `ssl_radio.h`); flaga `niska_bateria` pojawia się, gdy na GPIO35 jest mniej niż połowa progu (dzielnik 1:2). Lokalnie testowany jest próg 2500 mV – **niewypchnięty**, do decyzji.
+3. Próg niskiej baterii ustalić po zmianie zasilania. W repo jest 3400 mV (`SSL_LOW_BATT_MV` w `ssl_radio.h`); flaga `niska_bateria` pojawia się, gdy na GPIO35 jest mniej niż połowa progu (dzielnik 1:2). Od 05.12 `ssl_czuwanie.ino` ustawia próg **2500 mV** (dzielnik mierzy jeszcze szynę 3V3 ~3,0 V, więc przy 3400 flaga byłaby zawsze); po przeniesieniu dzielnika na ogniwo ustalić próg od nowa.
 
 ## Inne ustalenia z tych dni
 - **Na czujniku był nowszy firmware spoza repo** (profil „POKAZ (dzwig LEGO)”, nasłuch co 1 s, watchdog, dziennik `DIAG`, aktualizacja przez kabel `SSLUPD`). Źródła nie ma w repo. Igor zdecydował wgrać kod z repo; pełne kopie pamięci obu płytek sprzed wgrania są lokalnie u Igora (nie w repo – zawierają klucz). **Autor tej wersji: proszę wrzucić jej źródło do repo.**

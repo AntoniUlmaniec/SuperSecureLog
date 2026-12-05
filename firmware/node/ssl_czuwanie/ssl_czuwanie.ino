@@ -40,6 +40,10 @@
 // Pomiar baterii: dzielnik 100 kΩ / 100 kΩ z OUT+ ładowarki na GPIO35 (bez kondensatora).
 // Bez dzielnika ustaw -1 (bat_mv = 0, flaga brak_pomiaru_baterii).
 #define SSL_BAT_PIN 35
+// Próg flagi niska_bateria: 2,5 V (na GPIO35 ok. 1,25 V). Domyślnie 3400 w ssl_radio.h.
+// Obecnie dzielnik mierzy szynę 3V3 (ok. 3,0 V), nie ogniwo – przy 3400 flaga byłaby zawsze ustawiona.
+// Po przeniesieniu dzielnika na plus ogniwa ustalić próg od nowa.
+#define SSL_LOW_BATT_MV 2500
 #include "ssl_radio.h"
 
 // ======================================================= KONFIGURACJA
