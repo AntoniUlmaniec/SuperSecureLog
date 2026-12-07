@@ -88,7 +88,7 @@ def analizuj_ramke(probki, okno, low_min_hz, low_max_hz, total_max_hz):
             prominence, k_pik = float(r), k
 
     # 5. dokładne położenie piku: najwyższy prążek w pobliżu.
-    #    Jak w C++: granica pętli liczona jest od BIEŻĄCEGO k_pik, więc pętla
+    #    granica pętli liczona jest od BIEŻĄCEGO k_pik, więc pętla
     #    może "wspinać się" dalej, gdy znajdzie wyższy prążek.
     k = k_pik - 2
     while k <= k_pik + 2:
