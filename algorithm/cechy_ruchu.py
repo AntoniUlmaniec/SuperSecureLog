@@ -1,7 +1,5 @@
 """
-cechy_ruchu.py - cechy ruchu w oknie analizy. Odpowiednik części analitycznej
-ssl_czuwanie.ino (accelSample, angleDeg, currentOrientation).
-
+cechy_ruchu.py - cechy ruchu w oknie analizy.
 Wejście: próbki akcelerometru 100 Hz w g (x, y, z), z grawitacją.
 Próbki są grupowane w bloki po 10 (100 ms). Dla każdego bloku:
   * średnia = kierunek grawitacji (ułożenie kłody),
@@ -9,7 +7,7 @@ Próbki są grupowane w bloki po 10 (100 ms). Dla każdego bloku:
   * blok jest „drganiami”, gdy RMS >= MOTION_RMS_G,
   * kąt średniej względem położenia spoczynku -> największy kąt w oknie.
 Orientacja „teraz” = średnia z 5 ostatnich bloków (0,5 s).
-Niepełny blok na końcu okna jest pomijany, jak w C++.
+Niepełny blok na końcu okna jest pomijany.
 """
 
 import numpy as np
