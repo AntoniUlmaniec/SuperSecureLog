@@ -1,5 +1,5 @@
 """
-cechy_dzwieku.py - cechy jednej ramki dźwięku. Odpowiednik dsp.h.
+cechy_dzwieku.py - cechy jednej ramki dźwięku.
 
 Wejście: jedna ramka = 1024 surowe próbki z 12-bitowego ADC ESP32 (0..4095),
 próbkowanie 4000 Hz, czyli 0,256 s dźwięku.
@@ -12,11 +12,6 @@ Wyjście: CechyRamki
   harmonics   ile z 2*f0 i 3*f0 to też wyraźne piki (0..2)
   clipped     czy ponad 1% próbek leży na krańcach zakresu ADC
 
-Różnice względem C++ (nie zmieniają metody):
-  * FFT z numpy (float64) zamiast własnej radix-2 na float32 - wyniki różnią się
-    tylko błędami zaokrągleń,
-  * pominięta pierwsza pętla szukająca kPeak w dsp.h (linie 102-108): jej wynik
-    i tak jest nadpisywany przed użyciem.
 """
 
 from dataclasses import dataclass
@@ -39,7 +34,6 @@ class CechyRamki:
 
 
 def _lround(x):
-    """Zaokrąglenie jak lroundf w C: połówki od zera (Python round() zaokrągla do parzystej)."""
     return int(np.sign(x) * np.floor(abs(x) + 0.5))
 
 
