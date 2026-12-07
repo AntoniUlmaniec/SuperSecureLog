@@ -1,7 +1,6 @@
 """
 algorytm.py - progi i logika alarmów. Odpowiednik algorytm.h.
 
-Nazwy progów są takie same jak w C++, żeby łatwo porównywać oba pliki.
 Funkcje: frameIsEngine -> ramka_to_silnik, engineDetected -> silnik_w_oknie,
 decideRule -> regula, verdictOfRule -> werdykt_reguly, decide -> decyzja.
 """
